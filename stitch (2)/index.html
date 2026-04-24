@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html lang="zh-TW"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#151e12",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#3d4b37",
+                    "tertiary-fixed-dim": "#ffb1c7",
+                    "surface-container": "#e7f1de",
+                    "surface-dim": "#d3ddca",
+                    "secondary-fixed": "#dae6d6",
+                    "on-tertiary-fixed": "#3f001c",
+                    "on-tertiary-container": "#7a2746",
+                    "on-error-container": "#93000a",
+                    "inverse-primary": "#43e430",
+                    "on-secondary-container": "#5d675a",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#ffd9e2",
+                    "tertiary": "#99405f",
+                    "outline-variant": "#bccbb2",
+                    "secondary": "#576155",
+                    "tertiary-container": "#ff92b4",
+                    "primary-container": "#26cf17",
+                    "surface-tint": "#056e00",
+                    "inverse-on-surface": "#eaf4e1",
+                    "on-secondary-fixed": "#141e14",
+                    "surface": "#f2fde9",
+                    "surface-container-highest": "#dbe6d3",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed-variant": "#3f493e",
+                    "secondary-fixed-dim": "#becaba",
+                    "surface-variant": "#dbe6d3",
+                    "primary-fixed-dim": "#43e430",
+                    "error": "#ba1a1a",
+                    "outline": "#6d7b66",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#035300",
+                    "surface-container-high": "#e1ebd8",
+                    "primary-fixed": "#77ff5f",
+                    "on-secondary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-container": "#035100",
+                    "background": "#f2fde9",
+                    "on-tertiary-fixed-variant": "#7c2848",
+                    "inverse-surface": "#2a3326",
+                    "surface-container-low": "#edf7e3",
+                    "on-primary-fixed": "#012200",
+                    "on-background": "#151e12",
+                    "surface-bright": "#f2fde9",
+                    "primary": "#056e00",
+                    "secondary-container": "#dae6d6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "grid-gutter": "3rem",
+                    "nav-height": "80px",
+                    "section-gap": "80px",
+                    "safe-margin": "2.5rem",
+                    "container-max": "1440px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Newsreader"],
+                    "display-lg": ["Newsreader"],
+                    "body-main": ["Newsreader"],
+                    "headline-md": ["Newsreader"]
+            },
+            "fontSize": {
+                    "label-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.015em", "fontWeight": "700"}],
+                    "body-main": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "letterSpacing": "0.025em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scroll-smooth { scroll-behavior: smooth; }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #6d7b66; border-radius: 10px; }
+        
+        .gallery-item:hover .overlay-gradient { opacity: 1; }
+        .gallery-item img { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+        .gallery-item:hover img { transform: scale(1.05); }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-main text-body-main scroll-smooth">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-100/50 dark:border-slate-800/50">
+<nav class="flex justify-between items-center h-20 px-8 md:px-16 max-w-[1920px] mx-auto">
+<div class="text-2xl font-serif font-light tracking-tighter text-slate-900 dark:text-slate-50">峰巢料理廳</div>
+<div class="hidden md:flex items-center space-x-12">
+<a class="font-serif tracking-wider text-sm uppercase text-green-600 dark:text-green-400 font-medium transition-colors duration-700 ease-in-out" href="#menu">主廚推薦</a>
+<a class="font-serif tracking-wider text-sm uppercase text-slate-500 dark:text-slate-400 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-700 ease-in-out" href="#menu">季節菜單</a>
+<a class="font-serif tracking-wider text-sm uppercase text-slate-500 dark:text-slate-400 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-700 ease-in-out" href="#about">空間美學</a>
+<a class="font-serif tracking-wider text-sm uppercase text-slate-500 dark:text-slate-400 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-700 ease-in-out" href="#contact">預約訂位</a>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-serif tracking-widest text-xs hover:opacity-90 transition-all duration-500 scale-105">RESERVE</button>
+</nav>
+</header>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative h-[921px] flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover brightness-75" data-alt="cinematic wide shot of an elegant high-end restaurant interior with floor-to-ceiling windows overlooking a misty green forest landscape at dawn" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjmWr-k8v3OAUYC2uDD5IHRmyu1uDBlUUCCM3odKaSv8RqbOul0oIRuhAauH8ZCP5_wdsR1tbVnDUjYNCKZYbZ2hfthTYeZ9w7-oC9yMQHADZmu3m3Sn6gQHkHDA40HWcPip2WT09xBiDCnJy39pa_R_nm5EbJS_ejcFiDfI6LivPxkxSTNa_ERIS6uYNv07XWXRPTaOFqkUZpfkacAOQ0tbeI3jmdiT1XwqcF1akCRvRHoKleORrnBYLU9oPh4I7n8urcUbnWIrg"/>
+</div>
+<div class="relative z-10 text-center text-white px-6">
+<h1 class="font-display-lg text-display-lg mb-6 drop-shadow-lg">峰巢料理廳</h1>
+<p class="font-headline-md text-headline-md mb-12 opacity-90 max-w-2xl mx-auto">萃取霧峰大地的純粹美味，在山雲之間尋找舌尖的詩意</p>
+<div class="flex flex-col md:flex-row gap-6 justify-center">
+<a class="border border-white/50 bg-white/10 backdrop-blur-sm px-10 py-4 font-serif text-sm tracking-[0.2em] hover:bg-white hover:text-on-surface transition-all duration-700" href="#menu">探索菜單</a>
+<a class="bg-primary text-on-primary px-10 py-4 font-serif text-sm tracking-[0.2em] hover:opacity-90 transition-all duration-700" href="#about">餐廳理念</a>
+</div>
+</div>
+</section>
+<!-- Philosophy Section -->
+<section class="py-32 px-8 md:px-20 max-w-7xl mx-auto" id="about">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-24 items-center">
+<div class="space-y-8">
+<span class="text-primary font-serif italic tracking-widest text-sm uppercase">Our Philosophy</span>
+<h2 class="font-display-lg text-display-lg leading-tight">建築在山間的味覺蜂巢</h2>
+<p class="font-body-main text-body-main text-on-surface-variant leading-relaxed">
+                        「峰巢」意指匯集霧峰在地精華的所在。我們與在地小農契作，將大地的饋贈轉化為盤中的藝術品。空間設計融合自然光影與木質溫度，打破室內外的邊界，讓用餐不僅是飽足，更是一場感官的修煉。
+                    </p>
+<div class="pt-6">
+<div class="flex items-center gap-4 text-primary">
+<span class="material-symbols-outlined">nature_people</span>
+<span class="font-serif italic">友善土地與自然的永續經營</span>
+</div>
+</div>
+</div>
+<div class="relative">
+<img class="w-full aspect-[4/5] object-cover shadow-2xl rounded-sm" data-alt="minimalist architectural detail of a restaurant interior featuring clean lines, natural wood elements, and large glass windows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEvNrI70juGpM27FoRVu-f-kgBcUwpUYUwi62a8cj4VI-YKHlgEgZKpFd4u4PazcUxBcuHmyd7trec8etVq4XsEEiMIJPjmz0jtOesDVRIwjmCp12TALFUcO9DvCI5NMyTqHjTE1jQtWAFMVOjPypE7RY_u0JNUt_Hu32Exq8dF1ZG8QGvkf0D7LPa4XsoApg3mQmQS3616w8BsD11ZSaMRGx6-xeQu2O7VzZcJbI_M9bpITC98mCEyFT0cDBI9dJjNxJwxYcTWbI"/>
+<div class="absolute -bottom-12 -left-12 hidden lg:block w-64 h-64 border-8 border-surface-container-highest -z-10"></div>
+</div>
+</div>
+</section>
+<!-- Gallery Section -->
+<section class="py-32 bg-surface-container-low overflow-hidden" id="menu">
+<div class="px-8 md:px-20 max-w-7xl mx-auto mb-20 text-center">
+<h2 class="font-display-lg text-display-lg mb-4">精選菜單藝廊</h2>
+<div class="w-12 h-[1px] bg-primary mx-auto mb-8"></div>
+<p class="font-body-main text-on-surface-variant italic">時令的流轉，紀錄在每一道精心雕琢的料理之中</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 px-8 md:px-20 max-w-7xl mx-auto">
+<!-- Gallery Item 1 -->
+<div class="gallery-item group relative aspect-[3/4] overflow-hidden cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="gourmet slow-cooked beef short rib with dark rich reduction sauce and delicate microgreens garnish on a ceramic plate" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtKw3Cm-O-D-zVyGI4KcnywjAhEpkyq4gHkcyrmq-j-L7OAysZmXwDamKZJaOvJWICnLhf17Jkyt1Z7OBXpR4e6-MRFDwmIXkndZHt-FSMrpIRXm-lnG-I2PO-LlugnS00hzpYKL85dDfTMZeYBKz4Pe21T1kRolHHWzUXRIvYIZw2pq_pHAS6cr2LQnsiTEgI_xUu6BaxGTUX3DoxjJrdmSSc8juZLXy-zYSxARY8r5HoVFBpQqa5wCuYDpZwNrGtpHzf1h7eNa0"/>
+<div class="overlay-gradient absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-500 flex flex-col justify-end p-8">
+<p class="text-white font-serif text-lg tracking-widest">慢燉霧峰牛肋排</p>
+<p class="text-white/70 text-sm italic">Slow-cooked Local Beef</p>
+</div>
+</div>
+<!-- Gallery Item 2 -->
+<div class="gallery-item group relative aspect-[3/4] overflow-hidden cursor-pointer md:mt-16">
+<img class="w-full h-full object-cover" data-alt="vibrant seasonal garden salad with edible flowers, thinly sliced heirloom vegetables, and a light citrus vinaigrette" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBV9z2UQ6vqG9a9OS0DA0xFXVA0xAGMroG6x1gtnW_OFkKYV6vuaNiRK48s5ylvdq7VwSNUiCVpEzeUSPYw5hqsuH6YScY70hzkOJKY_I0XDza_EVCs0j7Ly2pqeDcucJc49RUtC6QR9mCRflqiCl_VyvPT9jZbCLBzUIhnWzSMmLiw_HlKEqDrr6LorTC_x_aYxOtGIRn81vmieDEUaujK08evll8rnEBUqbxCft3OlEQX_HHFDwJZF1uZi9j63wroynDar-r7ElA"/>
+<div class="overlay-gradient absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-500 flex flex-col justify-end p-8">
+<p class="text-white font-serif text-lg tracking-widest">大地時令溫沙拉</p>
+<p class="text-white/70 text-sm italic">Seasonal Earth Salad</p>
+</div>
+</div>
+<!-- Gallery Item 3 -->
+<div class="gallery-item group relative aspect-[3/4] overflow-hidden cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="artisanal hand-crafted dessert featuring dark chocolate mousse, gold leaf, and raspberry coulis on a slate board" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvk5QWLkO7e-n7H2ZNlsZnSK_8cUKeGa5gPu7hzgahKU_JoyLFrQhflRsc9r_gDN7ruA8a3sQsprrtauMj20J3MOi1cscXIveLL_LWRqSijPlLnzPwaTRafopSyFYdvdfwgylg0c8v9XW99LbQN3gLW8SarJUY4jD8RhGwc01DHVSYPm83o9pHfMA3dQDeVxJZuBY2dcF4sG1flIKdGOXPLYuDSbNIpFndZ3Z6tx-wDo_6MJ30Bu7Aj1-0LOJ0BypesnS4zYad_NY"/>
+<div class="overlay-gradient absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-500 flex flex-col justify-end p-8">
+<p class="text-white font-serif text-lg tracking-widest">手作蜂巢甜點</p>
+<p class="text-white/70 text-sm italic">Handcrafted Dessert</p>
+</div>
+</div>
+<!-- Gallery Item 4 -->
+<div class="gallery-item group relative aspect-[3/4] overflow-hidden cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="seared sea bass with crispy skin served over a bed of pea purée and roasted seasonal vegetables" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkBbJ6txcnc9dDRZ3eSYVZM5OWtOODAZL9QVhQbd67-uA5E2obOwlWedHlHf8lwQ8be4VmtoLGuCHckPiuME39MRrqbtf1CHhA2w4XYp8H7mFf5AVZMPRFKPm0lMTfwmcZSFCG9obNTf8e_6A6ignO-QSLU_UnR1n6ftBlUoDNG8cHC-OMrXQqsTo2bgyd_YXVZYfv6YJmptFAiBmaPAZDFTx0n_Kj7xKOfaa7kbS2QUnLE1wmAa0ug7GTbljFR3ep04N_jSJKnFk"/>
+<div class="overlay-gradient absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-500 flex flex-col justify-end p-8">
+<p class="text-white font-serif text-lg tracking-widest">清煎嫩海鮮</p>
+<p class="text-white/70 text-sm italic">Pan-Seared Sea Bass</p>
+</div>
+</div>
+<!-- Gallery Item 5 -->
+<div class="gallery-item group relative aspect-[3/4] overflow-hidden cursor-pointer md:mt-16">
+<img class="w-full h-full object-cover" data-alt="rustic sourdough bread loaf with a thick golden crust on a wooden board with olive oil and balsamic vinegar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBm_BeLSkNQ7TsaznE6NV4UhuYk1X9Mvm6tVtGW7EfAMYwrIvpy8hRH_F8H2DAIh2jx_UsLJzMzUhIEFOW1ZwFa4bduvNCOBYwuJCpoTgbSEWtmaGR548yNPww3uqiaCSHkq9vbbm8dce8aiCG_yHV9H0m5yLnA-vgeaPi9Gq4ubqnLwNg_nqnJTgd5e72r_JtLQJyh9jjipFgjSU1oZvzxCApgPIWpZCmBziIdxOT_LqIMfLMtHda4mSGf_pDWkWcAYuvTb6mja5E"/>
+<div class="overlay-gradient absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-500 flex flex-col justify-end p-8">
+<p class="text-white font-serif text-lg tracking-widest">柴燒工法餐包</p>
+<p class="text-white/70 text-sm italic">Artisan Wood-fired Bread</p>
+</div>
+</div>
+<!-- Gallery Item 6 -->
+<div class="gallery-item group relative aspect-[3/4] overflow-hidden cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="creamy cauliflower soup with truffle oil drizzle and toasted almond slivers in a modern white bowl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_JeAPIqmzl3kBmkrjuiliDGSHpH1nYHhqw6PBlxALhD7Gi7L4Er1V7NPT7vnv2W9itQ_Ty2Fq_uj8sOhMkaWW4JjRoa7PNX_-oKj8jAih-kJSg9woCEHQnS3wZaBbbZSOvD3qB8-dSIDVV3TQ2q3xh7DKiKfwXJ5rb50w-jTwPm-0taB1zxZ47Ra9uyqGHTapB_ffUpj2rZvFOgSRJTYwpq1Rwt1Ox18Sy4o1snd7d2p3HhnXtyQJsSnWALPHEYcxz03_ha6fD8k"/>
+<div class="overlay-gradient absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-500 flex flex-col justify-end p-8">
+<p class="text-white font-serif text-lg tracking-widest">白松露花椰菜濃湯</p>
+<p class="text-white/70 text-sm italic">White Truffle Soup</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Location Section -->
+<section class="py-32 px-8 md:px-20 max-w-7xl mx-auto" id="contact">
+<div class="flex flex-col md:flex-row gap-16 items-start">
+<div class="w-full md:w-1/3 space-y-6">
+<h3 class="font-display-lg text-display-lg">地理位置</h3>
+<div class="h-1 w-12 bg-primary"></div>
+<div class="space-y-4">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary">location_on</span>
+<p class="font-body-main">台中市霧峰區中正路1091號</p>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">call</span>
+<p class="font-body-main">02-2345-6789</p>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<p class="font-body-main">週二至週日 11:30 - 21:30</p>
+</div>
+</div>
+</div>
+<div class="w-full md:w-2/3 h-96 bg-surface-container rounded-sm overflow-hidden shadow-xl border border-outline-variant/30">
+<div class="w-full h-full flex items-center justify-center bg-slate-100" data-location="Taichung Wufeng District" style="">
+<!-- Mock Map Container -->
+<div class="text-center">
+<span class="material-symbols-outlined text-4xl text-slate-400 mb-2">map</span>
+<p class="text-slate-500 font-serif italic">Google Maps Integration - Wufeng, Taichung</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12 px-8 md:px-20 py-24 max-w-7xl mx-auto">
+<div class="space-y-6">
+<div class="text-xl font-serif text-slate-800 dark:text-slate-200">峰巢料理廳</div>
+<p class="font-serif font-light text-sm tracking-wide leading-relaxed text-slate-400 dark:text-slate-500">
+                    在山林之間，構築一座純粹的美味殿堂。我們以霧峰為名，將大地的溫度，一盤盤端上您的餐桌。
+                </p>
+</div>
+<div class="space-y-6 flex flex-col">
+<p class="font-serif tracking-widest text-xs uppercase text-slate-400 dark:text-slate-500">聯絡資訊</p>
+<a class="font-serif font-light text-sm tracking-wide text-slate-400 dark:text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 transition-all duration-300" href="https://www.google.com/maps/search/?api=1&query=台中市霧峰區中正路1091號" target="_blank">台中市霧峰區中正路1091號</a>
+<a class="font-serif font-light text-sm tracking-wide text-slate-400 dark:text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 transition-all duration-300" href="tel:02-2345-6789">02-2345-6789</a>
+</div>
+<div class="space-y-6 flex flex-col">
+<p class="font-serif tracking-widest text-xs uppercase text-slate-400 dark:text-slate-500">社交媒體</p>
+<div class="flex gap-6">
+<a class="text-slate-400 hover:text-green-600 transition-colors" href="https://facebook.com" target="_blank">
+<span class="material-symbols-outlined">public</span>
+</a>
+<a class="text-slate-400 hover:text-green-600 transition-colors" href="https://instagram.com" target="_blank">
+<span class="material-symbols-outlined">camera_enhance</span>
+</a>
+<a class="text-slate-400 hover:text-green-600 transition-colors" href="https://line.me" target="_blank">
+<span class="material-symbols-outlined">gallery_thumbnail</span>
+</a>
+</div>
+</div>
+</div>
+<div class="px-8 md:px-20 py-12 border-t border-slate-200/50 dark:border-slate-800/50 flex justify-between items-center max-w-7xl mx-auto">
+<p class="font-serif font-light text-xs tracking-wide text-slate-400 dark:text-slate-500">
+                © 2024 峰巢料理廳 Summit Nest Cuisine. All rights reserved.
+            </p>
+<div class="flex gap-8">
+<a class="font-serif font-light text-xs tracking-wide text-slate-400 hover:text-on-surface" href="#">Privacy Policy</a>
+<a class="font-serif font-light text-xs tracking-wide text-slate-400 hover:text-on-surface" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+<!-- Lightbox Modal (Simulated) -->
+<div class="fixed inset-0 z-[100] bg-on-surface/95 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-500 backdrop-blur-sm" id="lightbox">
+<button class="absolute top-8 right-8 text-white" onclick="document.getElementById('lightbox').classList.add('opacity-0', 'pointer-events-none')">
+<span class="material-symbols-outlined text-4xl">close</span>
+</button>
+<div class="max-w-5xl w-full px-8">
+<img class="w-full max-h-[819px] object-contain shadow-2xl" data-alt="high resolution detail shot of gourmet cuisine from the gallery" id="lightbox-img" src=""/>
+<div class="mt-8 text-center">
+<h4 class="text-white font-display-lg text-headline-md" id="lightbox-title"></h4>
+<p class="text-white/60 font-serif italic mt-2" id="lightbox-desc"></p>
+</div>
+</div>
+</div>
+<script>
+        // Simple Logic to handle Lightbox simulation in pure HTML/Tailwind context
+        const items = document.querySelectorAll('.gallery-item');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxTitle = document.getElementById('lightbox-title');
+        const lightboxDesc = document.getElementById('lightbox-desc');
+
+        items.forEach(item => {
+            item.addEventListener('click', () => {
+                const img = item.querySelector('img');
+                const title = item.querySelector('.overlay-gradient p:first-child');
+                const desc = item.querySelector('.overlay-gradient p:last-child');
+                
+                lightboxImg.src = img.src;
+                lightboxTitle.textContent = title.textContent;
+                lightboxDesc.textContent = desc.textContent;
+                
+                lightbox.classList.remove('opacity-0', 'pointer-events-none');
+            });
+        });
+
+        lightbox.addEventListener('click', (e) => {
+            if(e.target === lightbox) {
+                lightbox.classList.add('opacity-0', 'pointer-events-none');
+            }
+        });
+    </script>
+</body></html>
